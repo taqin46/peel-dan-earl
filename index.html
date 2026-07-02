@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan Kilat WSDC: PEEL & EARL</title>
+    <style>
+        :root {
+            --bg-color: #f0f4f8;
+            --text-color: #1e293b;
+            --primary: #1e40af;
+            --primary-light: #dbeafe;
+            --secondary: #0f766e;
+            --secondary-light: #ccfbf1;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, #1e40af, #0f766e);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .motion-menu {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 35px;
+            border-left: 5px solid #f59e0b;
+        }
+
+        .motion-menu h3 {
+            margin-top: 0;
+            color: #b45309;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #fffbeb;
+            border: 2px solid #fde68a;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .radio-label:hover {
+            background-color: #fef3c7;
+        }
+
+        .radio-label input[type="radio"] {
+            margin-right: 15px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        .radio-label.active {
+            background-color: #fde68a;
+            border-color: #d97706;
+            box-shadow: 0 2px 8px rgba(217, 119, 6, 0.2);
+        }
+
+        .topic-section {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .topic-1 h2 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 10px; }
+        .topic-2 h2 { color: var(--secondary); border-bottom: 3px solid var(--secondary); padding-bottom: 10px; }
+
+        .badge-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .badge {
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* PEEL Colors */
+        .b-p { background-color: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+        .b-e1 { background-color: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+        .b-e2 { background-color: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        .b-l { background-color: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+
+        /* EARL Colors */
+        .b-ex { background-color: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
+        .b-at { background-color: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+        .b-rb { background-color: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+        .b-lk { background-color: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+        .example-box {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 25px;
+            border-left: 4px solid #64748b;
+        }
+
+        .example-title {
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .speech-bubble {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            position: relative;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+
+        .content-block { display: none; animation: fadeIn 0.5s; }
+        .content-block.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 5px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>🏆 WSDC Masterclass Pemula</h1>
+        <p>Latihan Interaktif Membedah Mosi Sederhana dengan PEEL & EARL</p>
+    </header>
+
+    <div class="motion-menu">
+        <h3>📌 Pilih Mosi Latihan (Klik untuk mengubah contoh)</h3>
+        <p>Pilih salah satu mosi di bawah ini untuk melihat bagaimana struktur PEEL dan EARL bekerja secara dinamis:</p>
+        
+        <div class="radio-group">
+            <label class="radio-label active" id="label-mosi1">
+                <input type="radio" name="motion" value="1" checked onchange="changeMotion(1)">
+                ⚖️ Mosi 1 (Hukum): "Dewan ini akan menerapkan hukuman pidana yang sama rata untuk semua tindakan pencurian, tanpa memandang nilai barang yang dicuri."
+            </label>
+            <label class="radio-label" id="label-mosi2">
+                <input type="radio" name="motion" value="2" onchange="changeMotion(2)">
+                🗑️ Mosi 2 (Kebijakan): "Dewan ini menyesali penerapan kebijakan wajib pilah sampah di wilayah perkotaan."
+            </label>
+            <label class="radio-label" id="label-mosi3">
+                <input type="radio" name="motion" value="3" onchange="changeMotion(3)">
+                🪙 Mosi 3 (Ekonomi): "Dewan ini akan sepenuhnya menggantikan uang fisik (kertas & koin) dengan uang digital."
+            </label>
+        </div>
+    </div>
+
+    <div class="topic-section topic-1">
+        <h2>1. Framework PEEL — Membangun Mosi</h2>
+        <p>Gunakan formula <strong>PEEL</strong> ini untuk menyusun argumen timmu agar memiliki penjelasan yang mendalam dan kokoh:</p>
+        
+        <div class="badge-container">
+            <div class="badge b-p">P — Point<br><small>Klaim Utama</small></div>
+            <div class="badge b-e1">E — Explanation<br><small>Mekanisme Logis</small></div>
+            <div class="badge b-e2">E — Evidence<br><small>Bukti & Analogi</small></div>
+            <div class="badge b-l">L — Link<br><small>Kembali ke Mosi</small></div>
+        </div>
+
+        <div class="example-box">
+            <div class="example-title" id="peel-title">💡 Contoh Aplikasi PEEL: Mosi 1</div>
+            
+            <div id="peel-1" class="content-block active">
+                <p><strong>Posisi:</strong> Tim Pemerintah (Mendukung hukuman sama rata)</p>
+                <div class="speech-bubble"><span class="tag b-p">POINT</span><br><strong>"Juri, menyamakan hukuman pencurian penting untuk menjaga wibawa hukum dan memberikan efek jera yang konsisten."</strong></div>
+                <div class="speech-bubble"><span class="tag b-e1">EXPLANATION</span><br><strong>Mengapa ini terjadi?</strong> "Hukum tidak boleh berkompromi berdasarkan nilai barang. Jika mencuri ubi atau barang kecil dihukum sangat ringan atau dibiarkan, masyarakat akan menganggap remeh hukum. Hal ini menormalisasi mentalitas mencuri di tingkat bawah. Akibatnya, pelaku tidak jera dan berpotensi melakukan pencurian yang lebih besar di masa depan karena merasa hukum kita lemah dan bisa ditawar."</div>
+                <div class="speech-bubble"><span class="tag b-e2">EVIDENCE</span><br><strong>Apa buktinya?</strong> "Mari kita lihat teori hukum <em>Broken Windows Policy</em>. Kota-kota yang menindak tegas pelanggaran kecil (seperti mencuri barang kecil atau mencoret tembok) terbukti berhasil mencegah terjadinya kejahatan besar karena hukum sejak awal menunjukkan taringnya."</div>
+                <div class="speech-bubble"><span class="tag b-l">LINK</span><br><strong>Apa kesimpulannya?</strong> "Oleh karena itu, demi menciptakan kepastian hukum dan mencegah bibit kriminalitas sejak dini, menyamakan hukuman pencurian sangat dibenarkan di sisi Pemerintah."</div>
+            </div>
+
+            <div id="peel-2" class="content-block">
+                <p><strong>Posisi:</strong> Tim Pemerintah (Menyesali aturan wajib pilah sampah)</p>
+                <div class="speech-bubble"><span class="tag b-p">POINT</span><br><strong>"Juri, kebijakan wajib pilah sampah ini harus disesali karena justru membuat sampah menumpuk lebih parah di lingkungan warga."</strong></div>
+                <div class="speech-bubble"><span class="tag b-e1">EXPLANATION</span><br><strong>Mengapa ini terjadi?</strong> "Kebijakan ini dipaksakan tanpa kesiapan infrastruktur hilir (truk pengangkut). Ketika warga sudah repot memilah sampah di rumah, petugas sampah ternyata tetap mencampurnya kembali ke dalam satu truk yang sama karena keterbatasan armada. Hal ini membuat warga frustrasi, merasa usahanya sia-sia, dan akhirnya mogok memilah. Dampak fatalnya, warga mulai membuang sampah sembarangan di pinggir jalan secara ilegal, yang memicu penumpukan sampah liar di pemukiman."</div>
+                <div class="speech-bubble"><span class="tag b-e2">EVIDENCE</span><br><strong>Apa buktinya?</strong> "Di Kota X, setelah aturan ini disahkan tanpa fasilitas pemrosesan daur ulang yang siap, jumlah titik penumpukan sampah liar di trotoar justru melonjak hingga 40% dalam waktu tiga bulan."</div>
+                <div class="speech-bubble"><span class="tag b-l">LINK</span><br><strong>Apa kesimpulannya?</strong> "Karena aturan ini terbukti kontraproduktif dan memperparah krisis kebersihan di perkotaan, kami menyesali kebijakan ini."</div>
+            </div>
+
+            <div id="peel-3" class="content-block">
+                <p><strong>Posisi:</strong> Tim Pemerintah (Mendukung penghapusan uang fisik)</p>
+                <div class="speech-bubble"><span class="tag b-p">POINT</span><br><strong>"Juri, mengganti uang fisik secara total dengan uang digital akan menutup celah korupsi dan peredaran uang ilegal."</strong></div>
+                <div class="speech-bubble"><span class="tag b-e1">EXPLANATION</span><br><strong>Mengapa ini terjadi?</strong> "Uang fisik (kertas & koin) sangat sulit dilacak peredarannya, menjadikannya alat utama suap, transaksi narkoba, dan pencucian uang oleh para koruptor. Dengan digitalisasi total, setiap sen yang beredar otomatis tercatat dalam sistem perbankan secara real-time. Pemerintah dan penegak hukum dapat dengan instan melacak aliran dana yang mencurigakan, membuat pelaku kriminal tidak punya tempat lagi untuk menyembunyikan uang hasil kejahatannya."</div>
+                <div class="speech-bubble"><span class="tag b-e2">EVIDENCE</span><br><strong>Apa buktinya?</strong> "Negara seperti Swedia yang hampir 100% menjadi <em>cashless society</em> mencatat penurunan drastis pada angka perampokan kas, transaksi pasar gelap, dan suap tunai karena semua transaksi meninggalkan jejak digital."</div>
+                <div class="speech-bubble"><span class="tag b-l">LINK</span><br><strong>Apa kesimpulannya?</strong> "Karena transisi ini menjamin transparansi penuh dan keamanan ekonomi nasional, kami bangga mendukung mosi ini."</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="topic-section topic-2">
+        <h2>2. Framework EARL — Mengguncang Mosi</h2>
+        <p>Gunakan formula <strong>EARL</strong> ini saat membawakan bidasan (<em>rebuttal</em>) untuk meruntuhkan hujah lawan secara sistematis:</p>
+
+        <div class="badge-container">
+            <div class="badge b-ex">E — Expose<br><small>Ekspos Celah</small></div>
+            <div class="badge b-at">A — Attack<br><small>Serang Premis</small></div>
+            <div class="badge b-rb">R — Rebuild<br><small>Bangun Posisi Kita</small></div>
+            <div class="badge b-lk">L — Link<br><small>Timbang & Menangkan</small></div>
+        </div>
+
+        <div class="example-box">
+            <div class="example-title" id="earl-title">🔥 Contoh Aplikasi EARL: Mosi 1</div>
+            
+            <div id="earl-1" class="content-block active">
+                <p><strong>Posisi:</strong> Tim Oposisi (Menentang hukuman sama rata)</p>
+                <div class="speech-bubble"><span class="tag b-ex">EXPOSE</span><br><strong>"Juri, mari kita ekspos celah tim Pemerintah. Mereka berasumsi hukum harus kaku tanpa pandang bulu, namun mereka abai pada aspek keadilan moral dan motif di balik kejahatan."</strong></div>
+                <div class="speech-bubble"><span class="tag b-at">ATTACK</span><br><strong>"Mari kita serang premis ini.</strong> Bahkan jika mencuri itu salah, menghukum berat seorang warga miskin yang mencuri sebutir ubi karena kelaparan sama dengan hukuman koruptor atau pencuri mobil mewah adalah bentuk kekejaman. Ini bukan keadilan. Penjara kita akan penuh oleh orang-orang miskin, dan anggaran negara habis sia-sia hanya untuk memenjarakan orang yang sebenarnya butuh bantuan sosial."</div>
+                <div class="speech-bubble"><span class="tag b-rb">REBUILD</span><br><strong>"Di sisi Oposisi, kami menawarkan solusi Keadilan Restoratif (Restorative Justice):</strong> Pencuri barang kecil demi kebutuhan pokok tidak dipenjara, melainkan dihukum kerja sosial atau mengganti rugi nilainya, sementara kapasitas penjara difokuskan untuk kriminal besar."</div>
+                <div class="speech-bubble"><span class="tag b-lk">LINK</span><br><strong>"Mari kita timbang:</strong> Oposisi memenangkan titik bentrok ini karena kami menawarkan sistem hukum yang bijak dan manusiawi, bukan sekadar menghukum buta tanpa menyelesaikan akar masalah kemiskinan."</div>
+            </div>
+
+            <div id="earl-2" class="content-block">
+                <p><strong>Posisi:</strong> Tim Oposisi (Membela kebijakan pilah sampah)</p>
+                <div class="speech-bubble"><span class="tag b-ex">EXPOSE</span><br><strong>"Juri, mari kita ekspos keputusasaan tim Pemerintah. Mereka hanya melihat kendala teknis jangka pendek, lalu ingin buru-buru membatalkan kebijakan yang krusial untuk masa depan bumi."</strong></div>
+                <div class="speech-bubble"><span class="tag b-at">ATTACK</span><br><strong>"Mari kita serang.</strong> Bahkan jika saat ini terjadi penumpukan sampah akibat proses adaptasi sistem angkutan, menyerah dan membatalkan aturan ini adalah langkah mundur yang fatal. Tanpa pemilahan sejak dari rumah tangga, Tempat Pembuangan Akhir (TPA) kita akan selamanya overload karena sampah organik beracun bercampur dengan plastik. Ini memicu bencana lingkungan yang jauh lebih besar (seperti ledakan gas metana di TPA)."</div>
+                <div class="speech-bubble"><span class="tag b-rb">REBUILD</span><br><strong>"Di sisi Oposisi, kami tidak akan membatalkan aturannya, melainkan memperbaiki logistiknya:</strong> Kami akan mengetatkan jadwal truk pengangkut khusus dan memberikan insentif (potongan iuran kebersihan) bagi komplek warga yang rapi memilah sampahnya."</div>
+                <div class="speech-bubble"><span class="tag b-lk">LINK</span><br><strong>"Mari kita timbang:</strong> Oposisi menang karena kami berkomitmen menyelesaikan akar masalah sampah secara jangka panjang, sementara Pemerintah menyerah hanya karena proses adaptasi warga yang berantakan di awal."</div>
+            </div>
+
+            <div id="earl-3" class="content-block">
+                <p><strong>Posisi:</strong> Tim Oposisi (Menentang penghapusan uang fisik)</p>
+                <div class="speech-bubble"><span class="tag b-ex">EXPOSE</span><br><strong>"Juri, mari kita ekspos asumsi elitis tim Pemerintah. Mereka terjebak dalam ilusi teknologi perkotaan dan mengabaikan stabilitas jumlah uang beredar yang nyata serta nasib rakyat kecil."</strong></div>
+                <div class="speech-bubble"><span class="tag b-at">ATTACK</span><br><strong>"Mari kita serang premis ini.</strong> Bahkan jika uang digital aman dari korupsi, menghapus uang fisik secara total akan melumpuhkan ekonomi rakyat bawah (seperti pedagang pasar tradisional, petani, dan lansia) yang tidak punya akses internet atau ponsel pintar. Selain itu, dari sisi makroekonomi, jika terjadi pemadaman listrik massal atau serangan siber pada server bank pusat, seluruh roda ekonomi negara bisa lumpuh seketika karena tidak ada cadangan uang fisik yang beredar di masyarakat."</div>
+                <div class="speech-bubble"><span class="tag b-rb">REBUILD</span><br><strong>"Di sisi Oposisi, kami mempertahankan sistem ganda (Hybrid):</strong> Kami mendukung perluasan uang digital, namun tetap mewajibkan uang fisik tetap berlaku sebagai jangkar keamanan ekonomi dan alat transaksi inklusif bagi seluruh lapisan masyarakat."</div>
+                <div class="speech-bubble"><span class="tag b-lk">LINK</span><br><strong>"Mari kita timbang:</strong> Oposisi memenangkan clash ekonomi ini karena kami menjaga stabilitas keuangan yang aman dan adil bagi seluruh rakyat, bukan cuma untuk segelintir orang kota yang melek teknologi."</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Dibuat khusus untuk sesi latihan debat interaktif tingkat sekolah. Semangat berlatih! 🚀</p>
+    </footer>
+
+</div>
+
+<script>
+    function changeMotion(motionId) {
+        // 1. Update active styling for radio labels
+        document.querySelectorAll('.radio-label').forEach(label => {
+            label.classList.remove('active');
+        });
+        document.getElementById('label-mosi' + motionId).classList.add('active');
+
+        // 2. Hide all PEEL and EARL content blocks
+        document.querySelectorAll('.content-block').forEach(block => {
+            block.classList.remove('active');
+        });
+
+        // 3. Show the selected motion's PEEL and EARL
+        document.getElementById('peel-' + motionId).classList.add('active');
+        document.getElementById('earl-' + motionId).classList.add('active');
+
+        // 4. Update the Box Titles dynamically
+        document.getElementById('peel-title').innerText = "💡 Contoh Aplikasi PEEL: Mosi " + motionId;
+        document.getElementById('earl-title').innerText = "🔥 Contoh Aplikasi EARL: Mosi " + motionId;
+    }
+</script>
+
+</body>
+</html>
